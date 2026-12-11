@@ -1,0 +1,24 @@
+{
+  "electricity_generation": {
+    "africa_latest": 981.7,
+    "africa_2030": 1094.6,
+    "fastest_growing_2030": {
+      "Guinea": 0.494,
+      "Congo": 0.407,
+      "Mali": 0.347,
+      "Ethiopia": 0.344,
+      "Ghana": 0.277
+    }
+  },
+  "co2": {
+    "africa_latest": 1554.3,
+    "africa_2030": 1648.3,
+    "fastest_growing_2030": {
+      "Burkina Faso": 0.328,
+      "Mali": 0.283,
+      "Botswana": 0.274,
+      "Mozambique": 0.268,
+      "Mauritania": 0.242
+    }
+  }
+}

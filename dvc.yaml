@@ -1,0 +1,43 @@
+# Reproducible pipeline: `dvc repro` reruns only stages whose inputs changed;
+# `dvc metrics show` / `dvc metrics diff` compare runs across commits.
+stages:
+  data:
+    cmd: python -m energy.data
+    deps:
+    - src/energy/data.py
+    - src/energy/validate.py
+    outs:
+    - data/raw
+    - data/panel.csv
+  backtest:
+    cmd: python -m energy.backtest
+    deps:
+    - src/energy/backtest.py
+    - src/energy/models.py
+    - data/panel.csv
+    outs:
+    - data/backtest.csv
+    - reports/backtest_mase.png:
+        cache: false
+    metrics:
+    - reports/backtest.json:
+        cache: false
+  forecast:
+    cmd: python -m energy.forecast
+    deps:
+    - src/energy/forecast.py
+    - reports/backtest.json
+    outs:
+    - reports/forecasts_2030.csv:
+        cache: false
+    metrics:
+    - reports/forecast_summary.json:
+        cache: false
+  dashboard:
+    cmd: python -m energy.dashboard
+    deps:
+    - src/energy/dashboard.py
+    - reports/forecasts_2030.csv
+    outs:
+    - reports/dashboard.html:
+        cache: false

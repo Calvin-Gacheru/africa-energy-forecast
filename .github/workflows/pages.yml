@@ -1,0 +1,49 @@
+name: Publish dashboard
+
+# Re-runs the full pipeline every Monday (OWID updates its data regularly)
+# and publishes reports/dashboard.html to GitHub Pages.
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -e ".[mlops]"
+      - run: make all
+      - name: Quality gates (block publishing if the backtest degrades)
+        run: python -m energy.quality_gate
+      - name: Data monitoring report
+        run: python -m energy.monitoring
+      - run: mkdir -p site && cp reports/dashboard.html site/index.html && cp reports/*.png site/
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
