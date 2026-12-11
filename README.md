@@ -40,12 +40,12 @@ Energy planners, journalists, investors and students need **credible, comparable
 ## 2. Key results
 | | Result |
 |---|---|
-| 🧪 | **41,310 forecasts** scored in a rolling-origin backtest (12 origins × 1–5-year horizons × 54 countries × 3 targets) |
-| 🏆 | **Simple methods win.** Drift is best for electricity (MASE 1.82) and a median ensemble for CO₂ (1.81). Damped ETS and a global LightGBM model lose on their own. |
-| 🎲 | **Renewables share is close to unpredictable** from its own history (it moves in jumps when big projects open), so "no change" is the honest forecast. |
-| ⚡ | Africa's electricity generation: **982 TWh → ≈1,095 TWh by 2030** (+11.5%). CO₂: 1,554 → ≈1,648 Mt (+6%). |
-| 🚀 | Fastest growth among larger systems: **Guinea, Congo, Mali, Ethiopia, Ghana** (+28–49%). |
-| 🔁 | The full pipeline **re-runs every Monday** on fresh data and republishes the dashboard only if the quality gates pass. |
+|  | **41,310 forecasts** scored in a rolling-origin backtest (12 origins × 1–5-year horizons × 54 countries × 3 targets) |
+|  | **Simple methods win.** Drift is best for electricity (MASE 1.82) and a median ensemble for CO₂ (1.81). Damped ETS and a global LightGBM model lose on their own. |
+|  | **Renewables share is close to unpredictable** from its own history (it moves in jumps when big projects open), so "no change" is the honest forecast. |
+|  | Africa's electricity generation: **982 TWh → ≈1,095 TWh by 2030** (+11.5%). CO₂: 1,554 → ≈1,648 Mt (+6%). |
+|  | Fastest growth among larger systems: **Guinea, Congo, Mali, Ethiopia, Ghana** (+28–49%). |
+|  | The full pipeline **re-runs every Monday** on fresh data and republishes the dashboard only if the quality gates pass. |
 
 ## 3. Data science lifecycle
 Every stage of the lifecycle is implemented, tested and documented:

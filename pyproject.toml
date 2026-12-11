@@ -20,6 +20,7 @@ dependencies = [
     "matplotlib",
     "plotly>=5",
     "joblib",
+    "requests>=2.34.2",
 ]
 
 [project.optional-dependencies]
